@@ -31,8 +31,8 @@ func NewStorage(path string) (*Storage, error) {
 	smt, err := db.Prepare(`
 		CREATE TABLE IF NOT EXISTS urls (
 			id INTEGER PRIMARY KEY AUTOINCREMENT,
-			short_url TEXT NOT NULL UNIQUE,
-			original_url TEXT NOT NULL
+			short_url TEXT NOT NULL,
+			original_url TEXT NOT NULL UNIQUE
 		);
 		CREATE INDEX IF NOT EXISTS idx_short_url ON urls (short_url);
 	`)
